@@ -1,0 +1,22 @@
+
+body {
+    display: flex;
+    gap: 30px;
+    font-family: Arial;
+    padding: 30px;
+}
+
+.lewa, .prawa {
+    width: 300px;
+    padding: 20px;
+    border: 1px solid black;
+}
+
+.prawa {
+    background-color: white;
+}
+
+input, select, button {
+    margin: 10px 0;
+    padding: 5px;
+}

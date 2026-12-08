@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    
+
+<div class="lewa">
+    <h2>Formularz</h2>
+
+    <input type="radio" name="plec" value="K"> Kobieta
+    <input type="radio" name="plec" value="M"> Mężczyzna
+
+    <br><br>
+
+    Wiek:
+    <input type="number" id="wiek">
+
+    <br><br>
+
+    Zgoda:
+    <input type="checkbox" id="zgoda">
+
+    <br><br>
+
+    Ulubiony kolor:
+    <select id="kolor">
+        <option value="red">Czerwony</option>
+        <option value="green">Zielony</option>
+        <option value="blue">Niebieski</option>
+        <option value="yellow">Żółty</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="wyslij()">Wyślij</button>
+</div>
+
+<div class="prawa" id="prawa">
+    <h2>Wyniki</h2>
+
+    <p>Kobiety: <span id="kobiety">0</span></p>
+    <p>Mężczyźni: <span id="mezczyzni">0</span></p>
+    <p>Średni wiek: <span id="sredni">0</span></p>
+    <p>Ilość zgód: <span id="zgody">0</span></p>
+
+    <h3>Kolory:</h3>
+
+    <p>Czerwony: <span id="czerwony">0</span></p>
+    <p>Zielony: <span id="zielony">0</span></p>
+    <p>Niebieski: <span id="niebieski">0</span></p>
+    <p>Żółty: <span id="zolty">0</span></p>
+</div>
+
+<script>
+let k = 0;
+let m = 0;
+let sumaWieku = 0;
+let liczbaOsob = 0;
+let zgody = 0;
+
+let kolory = {
+    red: 0,
+    green: 0,
+    blue: 0,
+    yellow: 0
+};
+
+function wyslij() {
+
+    let plec = document.querySelector('input[name="plec"]:checked');
+    let wiek = Number(document.getElementById("wiek").value);
+    let zgoda = document.getElementById("zgoda").checked;
+    let kolor = document.getElementById("kolor").value;
+
+    if (plec == null || wiek <= 0 || wiek > 120) {
+        alert("Wypełnij poprawnie formularz!");
+        return;
+    }
+
+    if (plec.value == "K") {
+        k++;
+    } else {
+        m++;
+    }
+
+    sumaWieku += wiek;
+    liczbaOsob++;
+
+    if (zgoda) {
+        zgody++;
+    }
+
+    kolory[kolor]++;
+
+    document.getElementById("kobiety").innerHTML = k;
+    document.getElementById("mezczyzni").innerHTML = m;
+    document.getElementById("sredni").innerHTML = (sumaWieku / liczbaOsob).toFixed(1);
+    document.getElementById("zgody").innerHTML = zgody;
+
+    document.getElementById("czerwony").innerHTML = kolory.red;
+    document.getElementById("zielony").innerHTML = kolory.green;
+    document.getElementById("niebieski").innerHTML = kolory.blue;
+    document.getElementById("zolty").innerHTML = kolory.yellow;
+
+    let najwiekszy = "red";
+
+    for (let c in kolory) {
+        if (kolory[c] > kolory[najwiekszy]) {
+            najwiekszy = c;
+        }
+    }
+
+    document.getElementById("prawa").style.backgroundColor = najwiekszy;
+}
+</script>
+
+</body>
+</html>
